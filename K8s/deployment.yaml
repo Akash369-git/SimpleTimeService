@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: simple-timeservice
+  labels:
+    app: simple-timeservice
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: simple-timeservice
+  template:
+    metadata:
+      labels:
+        app: simple-timeservice
+    spec:
+      containers:
+        - name: simple-timeservice
+          image: avsky212/simple-timeservice:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
